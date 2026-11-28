@@ -1,0 +1,31 @@
+{
+  "stock_day_events": 15795,
+  "stocks": 139,
+  "trading_days": 782,
+  "mean_beta": 1.1344366647305513,
+  "first_day": "2014-04-03",
+  "last_day": "2017-06-30",
+  "sentiment_counts": {
+    "positive": 6849,
+    "neutral": 5723,
+    "negative": 3223
+  },
+  "score_vs_car_rank_correlation": {
+    "pre": {
+      "spearman_rho": 0.1661533521918363,
+      "p_value": 3.753310544486754e-98
+    },
+    "day0": {
+      "spearman_rho": 0.1514591566807714,
+      "p_value": 1.083181084044029e-81
+    },
+    "day0_1": {
+      "spearman_rho": 0.12425082284710667,
+      "p_value": 2.236846433065868e-55
+    },
+    "post": {
+      "spearman_rho": -0.008145359115663825,
+      "p_value": 0.306010206106881
+    }
+  }
+}

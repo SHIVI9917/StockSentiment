@@ -1,0 +1,141 @@
+symbol,company,sector,aliases
+INFY,Infosys,IT,Infosys
+TCS,Tata Consultancy Services,IT,TCS;Tata Consultancy Services;Tata Consultancy
+WIPRO,Wipro,IT,Wipro
+HCLTECH,HCL Technologies,IT,HCL Tech;HCL Technologies
+TECHM,Tech Mahindra,IT,Tech Mahindra
+MPHASIS,Mphasis,IT,Mphasis;MphasiS
+OFSS,Oracle Financial Services,IT,Oracle Financial;Oracle Financial Services;OFSS
+SBIN,State Bank of India,Bank,SBI;State Bank of India
+ICICIBANK,ICICI Bank,Bank,ICICI Bank
+HDFCBANK,HDFC Bank,Bank,HDFC Bank
+AXISBANK,Axis Bank,Bank,Axis Bank
+KOTAKBANK,Kotak Mahindra Bank,Bank,Kotak Mahindra Bank;Kotak Bank
+BANKBARODA,Bank of Baroda,Bank,Bank of Baroda;BoB
+PNB,Punjab National Bank,Bank,PNB;Punjab National Bank
+YESBANK,Yes Bank,Bank,Yes Bank
+INDUSINDBK,IndusInd Bank,Bank,IndusInd Bank
+BANKINDIA,Bank of India,Bank,Bank of India
+CANBK,Canara Bank,Bank,Canara Bank
+UNIONBANK,Union Bank of India,Bank,Union Bank of India;Union Bank
+FEDERALBNK,Federal Bank,Bank,Federal Bank
+IDBI,IDBI Bank,Bank,IDBI Bank;IDBI
+RBLBANK,RBL Bank,Bank,RBL Bank
+KARURVYSYA,Karur Vysya Bank,Bank,Karur Vysya Bank;Karur Vysya
+SOUTHBANK,South Indian Bank,Bank,South Indian Bank
+BAJFINANCE,Bajaj Finance,Financial Services,Bajaj Finance
+LICHSGFIN,LIC Housing Finance,Financial Services,LIC Housing Finance;LIC Housing
+PFC,Power Finance Corporation,Financial Services,PFC;Power Finance Corporation;Power Finance Corp
+RECLTD,REC,Financial Services,REC;Rural Electrification
+SHRIRAMFIN,Shriram Transport Finance,Financial Services,Shriram Transport;Shriram Transport Finance
+MFSL,Max Financial Services,Financial Services,Max Financial
+MOTILALOFS,Motilal Oswal,Financial Services,Motilal Oswal Financial Services;Motilal Oswal Financial
+EDELWEISS,Edelweiss Financial,Financial Services,Edelweiss Financial Services;Edelweiss Financial;Edelweiss
+IIFL,IIFL Holdings,Financial Services,IIFL Holdings
+MCX,Multi Commodity Exchange,Financial Services,Multi Commodity Exchange
+RELIANCE,Reliance Industries,Energy,RIL;Reliance Industries
+ONGC,ONGC,Energy,ONGC;Oil and Natural Gas Corporation
+IOC,Indian Oil Corporation,Energy,IOC;Indian Oil;IndianOil
+BPCL,Bharat Petroleum,Energy,BPCL;Bharat Petroleum
+HINDPETRO,Hindustan Petroleum,Energy,HPCL;Hindustan Petroleum
+OIL,Oil India,Energy,Oil India
+MRPL,Mangalore Refinery,Energy,MRPL;Mangalore Refinery
+GAIL,GAIL India,Energy,GAIL
+PETRONET,Petronet LNG,Energy,Petronet LNG;Petronet
+IGL,Indraprastha Gas,Energy,Indraprastha Gas;IGL
+NTPC,NTPC,Power,NTPC
+POWERGRID,Power Grid Corporation,Power,Power Grid;PowerGrid
+TATAPOWER,Tata Power,Power,Tata Power
+ADANIPOWER,Adani Power,Power,Adani Power
+JSWENERGY,JSW Energy,Power,JSW Energy
+CESC,CESC,Power,CESC
+NHPC,NHPC,Power,NHPC
+SJVN,SJVN,Power,SJVN
+RPOWER,Reliance Power,Power,Reliance Power;RPower
+SUZLON,Suzlon Energy,Power,Suzlon
+COALINDIA,Coal India,Metals & Mining,Coal India
+VEDL,Vedanta,Metals & Mining,Vedanta
+HINDZINC,Hindustan Zinc,Metals & Mining,Hindustan Zinc;Hind Zinc
+NMDC,NMDC,Metals & Mining,NMDC
+TATASTEEL,Tata Steel,Metals & Mining,Tata Steel
+JSWSTEEL,JSW Steel,Metals & Mining,JSW Steel
+SAIL,Steel Authority of India,Metals & Mining,SAIL;Steel Authority of India
+JINDALSTEL,Jindal Steel & Power,Metals & Mining,JSPL;Jindal Steel
+MARUTI,Maruti Suzuki,Auto,Maruti Suzuki;Maruti
+M&M,Mahindra & Mahindra,Auto,M&M;Mahindra & Mahindra
+BAJAJ-AUTO,Bajaj Auto,Auto,Bajaj Auto
+HEROMOTOCO,Hero MotoCorp,Auto,Hero MotoCorp;Hero Moto
+EICHERMOT,Eicher Motors,Auto,Eicher Motors;Eicher
+TVSMOTOR,TVS Motor,Auto,TVS Motor;TVS Motors
+ASHOKLEY,Ashok Leyland,Auto,Ashok Leyland
+BHARATFORG,Bharat Forge,Auto,Bharat Forge
+APOLLOTYRE,Apollo Tyres,Auto,Apollo Tyres
+CEATLTD,CEAT,Auto,CEAT;Ceat
+EXIDEIND,Exide Industries,Auto,Exide Industries;Exide
+BOSCHLTD,Bosch,Auto,Bosch
+MRF,MRF,Auto,MRF
+SUNPHARMA,Sun Pharma,Pharma & Health,Sun Pharma;Sun Pharmaceuticals;Sun Pharmaceutical
+DRREDDY,Dr. Reddy's,Pharma & Health,Dr Reddy's;Dr. Reddy's;Dr Reddy
+CIPLA,Cipla,Pharma & Health,Cipla
+LUPIN,Lupin,Pharma & Health,Lupin
+AUROPHARMA,Aurobindo Pharma,Pharma & Health,Aurobindo Pharma;Aurobindo
+ZYDUSLIFE,Cadila Healthcare,Pharma & Health,Cadila Healthcare;Zydus Cadila;Cadila
+WOCKPHARMA,Wockhardt,Pharma & Health,Wockhardt
+GLENMARK,Glenmark,Pharma & Health,Glenmark
+BIOCON,Biocon,Pharma & Health,Biocon
+DIVISLAB,Divi's Laboratories,Pharma & Health,Divi's Lab;Divi's Labs;Divis Lab;Divi's Laboratories
+APOLLOHOSP,Apollo Hospitals,Pharma & Health,Apollo Hospitals
+ITC,ITC,Consumer,ITC
+HINDUNILVR,Hindustan Unilever,Consumer,HUL;Hindustan Unilever
+NESTLEIND,Nestle India,Consumer,Nestle India;Nestle
+BRITANNIA,Britannia,Consumer,Britannia
+DABUR,Dabur,Consumer,Dabur
+MARICO,Marico,Consumer,Marico
+COLPAL,Colgate-Palmolive India,Consumer,Colgate-Palmolive;Colgate Palmolive;Colgate
+GODREJCP,Godrej Consumer,Consumer,Godrej Consumer;GCPL
+EMAMILTD,Emami,Consumer,Emami
+UNITDSPR,United Spirits,Consumer,United Spirits
+UBL,United Breweries,Consumer,United Breweries
+ASIANPAINT,Asian Paints,Consumer,Asian Paints
+TITAN,Titan,Consumer,Titan
+BATAINDIA,Bata India,Consumer,Bata India;Bata
+JUBLFOOD,Jubilant FoodWorks,Consumer,Jubilant FoodWorks;Jubilant Food
+DMART,Avenue Supermarts,Consumer,DMart;D-Mart;Avenue Supermarts
+VOLTAS,Voltas,Consumer,Voltas
+HAVELLS,Havells,Consumer,Havells
+CROMPTON,Crompton Greaves Consumer,Consumer,Crompton Greaves Consumer;Crompton Consumer
+PIDILITIND,Pidilite,Chemicals,Pidilite
+UPL,UPL,Chemicals,UPL
+TATACHEM,Tata Chemicals,Chemicals,Tata Chemicals;Tata Chem
+BHARTIARTL,Bharti Airtel,Telecom & Media,Bharti Airtel;Airtel
+IDEA,Idea Cellular,Telecom & Media,Idea Cellular
+RCOM,Reliance Communications,Telecom & Media,Reliance Communications;RCom
+TATACOMM,Tata Communications,Telecom & Media,Tata Communications;Tata Comm
+ZEEL,Zee Entertainment,Telecom & Media,Zee Entertainment;ZEEL
+SUNTV,Sun TV,Telecom & Media,Sun TV
+DISHTV,Dish TV,Telecom & Media,Dish TV
+JUSTDIAL,Just Dial,Telecom & Media,Just Dial;JustDial
+LT,Larsen & Toubro,Capital Goods & Infra,L&T;Larsen & Toubro;Larsen and Toubro
+BHEL,BHEL,Capital Goods & Infra,BHEL;Bharat Heavy Electricals
+BEL,Bharat Electronics,Capital Goods & Infra,BEL;Bharat Electronics
+BEML,BEML,Capital Goods & Infra,BEML
+ABB,ABB India,Capital Goods & Infra,ABB India
+SIEMENS,Siemens India,Capital Goods & Infra,Siemens
+CGPOWER,CG Power (Crompton Greaves),Capital Goods & Infra,Crompton Greaves;CG Power
+NBCC,NBCC,Capital Goods & Infra,NBCC
+IRB,IRB Infrastructure,Capital Goods & Infra,IRB Infra;IRB Infrastructure;IRB
+CONCOR,Container Corporation,Capital Goods & Infra,Concor;Container Corporation
+ADANIPORTS,Adani Ports,Capital Goods & Infra,Adani Ports
+ADANIENT,Adani Enterprises,Capital Goods & Infra,Adani Enterprises
+RELINFRA,Reliance Infrastructure,Capital Goods & Infra,Reliance Infrastructure;Reliance Infra;RInfra
+JPASSOCIAT,Jaiprakash Associates,Capital Goods & Infra,Jaiprakash Associates;JP Associates
+INDIGO,InterGlobe Aviation,Aviation,IndiGo;InterGlobe Aviation
+DLF,DLF,Realty,DLF
+HDIL,HDIL,Realty,HDIL
+UNITECH,Unitech,Realty,Unitech
+ULTRACEMCO,UltraTech Cement,Cement,UltraTech Cement;UltraTech;Ultratech
+AMBUJACEM,Ambuja Cements,Cement,Ambuja Cements;Ambuja Cement
+ACC,ACC,Cement,ACC
+SHREECEM,Shree Cement,Cement,Shree Cement
+INDIACEM,India Cements,Cement,India Cements
+GRASIM,Grasim,Cement,Grasim

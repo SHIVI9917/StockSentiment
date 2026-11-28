@@ -1,0 +1,17 @@
+{
+  "raw_rows": 422092,
+  "bad_timestamp_1970_or_missing": 90446,
+  "in_study_period": 331601,
+  "unique_headlines": 280840,
+  "mention_a_tracked_company": 38420,
+  "company_headline_pairs": 43711,
+  "price_reaction_share": 0.1825871941697033,
+  "roundup_share": 0.13628318584070798,
+  "with_event_tag_share": 0.4151483602290474,
+  "companies_seen": 140,
+  "sentiment_mix": {
+    "positive": 0.4061,
+    "neutral": 0.3547,
+    "negative": 0.2392
+  }
+}
