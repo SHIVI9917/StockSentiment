@@ -1,0 +1,137 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>News Sentiment &amp; Stock Impact Analyzer</title>
+<meta name="description" content="Proof of concept: Indian market headlines tagged for company, event and sentiment, with an event study of share price moves.">
+<link rel="icon" href="data:,">
+<link rel="stylesheet" href="assets/style.css">
+</head>
+<body>
+<header>
+  <div class="wrap">
+    <h1>News Sentiment &amp; Stock Impact Analyzer</h1>
+    <p class="sub">Which company is a headline about, is it good or bad news, and how did the share price behave around it?</p>
+    <p class="meta">Proof of concept · Indian headlines, April 2014 to June 2017 · Not investment advice <a id="repo" hidden>View code on GitHub</a></p>
+    <nav aria-label="Sections">
+      <a href="#overview">Overview</a><a href="#try">Try a headline</a><a href="#alerts">Alerts</a>
+      <a href="#impact">News impact</a><a href="#quality">Model quality</a><a href="#method">Method &amp; limits</a>
+    </nav>
+  </div>
+</header>
+<main class="wrap">
+  <noscript><p>This page needs JavaScript.</p></noscript>
+
+  <section id="overview">
+    <h2>What the project found</h2>
+    <div class="tiles" id="tiles"></div>
+    <p><strong>In short:</strong> sentiment moves together with share prices, but the gap is already visible before the news, and there is no follow-through in the direction of the sentiment afterwards. This is useful for monitoring, not as a trading signal. Sentiment accuracy on the news it is applied to is much lower than on the benchmark.</p>
+    <h3>Pipeline</h3>
+    <ol class="flow">
+      <li><b>Data</b><span>Labelled headlines, timed news, NSE daily prices</span></li>
+      <li><b>Sentiment model</b><span>TF-IDF and logistic regression, calibrated</span></li>
+      <li><b>News processing</b><span>Companies, sectors, events, relevance</span></li>
+      <li><b>Event study</b><span>Returns compared with Nifty 500</span></li>
+      <li><b>Alerts</b><span>Relevant, confident event news</span></li>
+    </ol>
+    <p class="note" id="funnel"></p>
+  </section>
+
+  <section id="try">
+    <h2>Try a headline</h2>
+    <p>The trained model runs in your browser. Nothing you type is sent anywhere.</p>
+    <form id="form">
+      <label for="headline">Headline</label>
+      <div class="row"><input id="headline" type="text" autocomplete="off" maxlength="300" value="Infosys Q2 net profit beats estimates, raises guidance"><button type="submit">Analyse</button></div>
+    </form>
+    <div class="chips" id="examples"></div>
+    <div id="result" aria-live="polite"><p class="note">Loading the model…</p></div>
+    <p class="note" id="trywarn"></p>
+  </section>
+
+  <section id="alerts">
+    <h2>Stock-wise alerts</h2>
+    <p id="alertnote"></p>
+    <div class="filters">
+      <label>Search headline<input id="q" type="search" placeholder="e.g. acquire"></label>
+      <label>Company<select id="company"><option value="">All companies</option></select></label>
+      <label>Sentiment<select id="sent"><option value="">All</option><option>positive</option><option>negative</option></select></label>
+      <label>Minimum confidence<select id="conf"><option value="0.7">0.70</option><option value="0.8">0.80</option><option value="0.9">0.90</option></select></label>
+    </div>
+    <p class="note" id="count" aria-live="polite"></p>
+    <div class="scroll"><table id="alerttable"></table></div>
+    <button id="more" type="button">Show more</button>
+  </section>
+
+  <section id="impact">
+    <h2>How prices behaved around the news</h2>
+    <p>Abnormal return is the stock's return minus what its past relationship with Nifty 500 would predict. Day 0 is the first market close after the headline.</p>
+    <h3>Cumulative abnormal return, five days either side</h3>
+    <div class="filters"><label>Headlines shown<select id="curveset">
+      <option value="news">News headlines (used in the study)</option>
+      <option value="price">Price-move headlines (excluded from the study)</option></select></label></div>
+    <div class="legend" id="curvelegend"></div>
+    <div class="chart" id="curves"></div>
+    <details><summary>Show as table</summary><div class="scroll"><table id="curvetable"></table></div></details>
+    <h3>Positive minus negative news: the gap</h3>
+    <div class="filters"><label>Sample<select id="variant"></select></label></div>
+    <div class="chart" id="spread"></div>
+    <p class="note">Dots are the gap in percentage points. Lines are 95% intervals. An interval that crosses zero means no clear gap.</p>
+    <details><summary>Show all samples as a table</summary><div class="scroll"><table id="spreadtable"></table></div></details>
+    <h3>News-day abnormal return by event type</h3>
+    <div class="scroll"><table id="types"></table></div>
+    <p class="note">Adjusted p corrects for running many tests. Event types with fewer than 50 cases are left out.</p>
+  </section>
+
+  <section id="quality">
+    <h2>How good is the model?</h2>
+    <h3>On the news it is applied to</h3>
+    <div class="scroll"><table id="stream"></table></div>
+    <p class="note">100 random company-headline pairs, labelled by the AI assistant that also wrote the rules, before viewing the sample's predictions. This is not independent human validation.</p>
+    <h3>On the held-out benchmark: test macro-F1</h3>
+    <p>Macro-F1 runs from 0 to 1 and weighs positive, negative and neutral equally.</p>
+    <div class="chart" id="models"></div>
+    <details><summary>Show as table</summary><div class="scroll"><table id="modeltable"></table></div></details>
+    <h3>Confusion matrix (benchmark test set)</h3>
+    <div class="scroll"><table id="confusion"></table></div>
+    <h3>What each design choice changed (cross-validation)</h3>
+    <div class="scroll"><table id="ablations"></table></div>
+  </section>
+
+  <section id="method">
+    <h2>Method and limits</h2>
+    <div class="scroll"><table>
+      <tr><th>Part</th><th>How it works</th></tr>
+      <tr><td>Company linking</td><td>Hand-written alias list for 140 companies; the longest name wins</td></tr>
+      <tr><td>Events</td><td>Pattern rules for ten event types</td></tr>
+      <tr><td>Sentiment</td><td>Word and letter-chunk TF-IDF with logistic regression; company names hidden from the model; temperature-scaled confidence</td></tr>
+      <tr><td>Leakage control</td><td>Headlines sharing a template stay on one side of the train/test split</td></tr>
+      <tr><td>Timing</td><td>News after 15:30 IST or on a non-trading day counts for the next session</td></tr>
+      <tr><td>Event study</td><td>Market model against Nifty 500; date-clustered statistics</td></tr>
+      <tr><td>Alerts</td><td>Hand-set relevance score and confidence of at least 0.7; past impact uses only earlier events</td></tr>
+    </table></div>
+    <h3>Limits</h3>
+    <ul>
+      <li>Historical replay with headlines only: no live feed, filings or full announcements.</li>
+      <li>Only 140 companies; some delisted or renamed ones may be missing.</li>
+      <li>One sentiment is applied to every company in a headline.</li>
+      <li>Price-move reports and many events slip past the rules.</li>
+      <li>Rules were adjusted after reading samples and seeing first results; a new period is needed to confirm them.</li>
+      <li>Association is shown, not cause.</li>
+    </ul>
+    <h3>Data sources</h3>
+    <ul>
+      <li><a href="https://github.com/pyRis/SEntFiN">SEntFiN labelled headlines</a></li>
+      <li><a href="https://github.com/SanjayShetty01/PredictingOpeningPriceNifty50">Timed market headlines</a> (no licence seen; shown here only as a small sample for study)</li>
+      <li><a href="https://github.com/BennyThadikaran/eod2_data">NSE daily prices</a> (licence not checked; only derived statistics shown)</li>
+    </ul>
+  </section>
+</main>
+<footer class="wrap">Educational project. Not affiliated with or endorsed by any broker, exchange or publisher.</footer>
+<script src="data/results.js"></script>
+<script src="data/alerts.js"></script>
+<script src="assets/nlp.js"></script>
+<script src="assets/app.js"></script>
+</body>
+</html>

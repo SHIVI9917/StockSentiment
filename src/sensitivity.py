@@ -22,16 +22,21 @@ def after_close(x):
     return x[(x.datetime.dt.strftime("%H:%M") > "15:30") | (x.datetime.dt.day_of_week >= 5)]
 
 
-news = pd.read_csv(OUT / "news_company.csv.gz", parse_dates=["datetime"], keep_default_na=False)
-base = news[~news.price_reaction & ~news.roundup]
-tight = base[~base.headline.str.contains(STRICT)]
-print(f"rows kept {len(base):,} -> {len(tight):,} ({1 - len(tight) / len(base):.0%} removed)")
-for name, frame in [("current filter", base), ("strict filter", tight),
-                    ("current, after-close", after_close(base)),
-                    ("strict, after-close", after_close(tight))]:
-    events = build_events(frame)
-    rng = np.random.default_rng(SEED)
-    for window in ["pre", "day0", "post"]:
-        r = spread(events, window, rng)
-        print(f"{name:22s} n={len(events):6d} {window:5s} {r['spread_pct']:+.2f} "
-              f"({r['ci_low_pct']:+.2f}, {r['ci_high_pct']:+.2f})")
+def main():
+    news = pd.read_csv(OUT / "news_company.csv.gz", parse_dates=["datetime"], keep_default_na=False)
+    base = news[~news.price_reaction & ~news.roundup]
+    tight = base[~base.headline.str.contains(STRICT)]
+    print(f"rows kept {len(base):,} -> {len(tight):,} ({1 - len(tight) / len(base):.0%} removed)")
+    for name, frame in [("current filter", base), ("strict filter", tight),
+                        ("current, after-close", after_close(base)),
+                        ("strict, after-close", after_close(tight))]:
+        events = build_events(frame)
+        rng = np.random.default_rng(SEED)
+        for window in ["pre", "day0", "post"]:
+            r = spread(events, window, rng)
+            print(f"{name:22s} n={len(events):6d} {window:5s} {r['spread_pct']:+.2f} "
+                  f"({r['ci_low_pct']:+.2f}, {r['ci_high_pct']:+.2f})")
+
+
+if __name__ == "__main__":
+    main()

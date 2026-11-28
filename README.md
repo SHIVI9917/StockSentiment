@@ -13,6 +13,15 @@ searchable dashboard with alerts.
 
     python run_all.py                  # rebuild from raw data (needs git + internet)
 
+## Website (GitHub Pages)
+
+`docs/` is a static website: results, alerts, charts, and the sentiment model running in the
+browser. In the repository, open Settings, then Pages, and publish branch `main`, folder
+`/docs`. To preview locally, open `docs/index.html`. It shows only the latest 400 alerts.
+
+    python src/export_web.py       # rebuild the website data from the outputs
+    python tests/web_parity.py     # browser model must match Python (needs Node.js)
+
 ## Pipeline
 
 | Step | Script (in `src/`) | Output |
@@ -22,6 +31,7 @@ searchable dashboard with alerts.
 | 3 | `process_news.py` | company, sector, event, sentiment and relevance per headline |
 | 4 | `event_study.py` | abnormal returns, statistics, robustness checks |
 | 5 | `alerts.py` | alerts with relevance, confidence and past impact |
+| 6 | `export_web.py` | data files for the website in `docs/data/` |
 
 `nlp.py` holds entity and event rules, `market.py` the return calculations,
 `config.py` every threshold.
@@ -37,7 +47,7 @@ searchable dashboard with alerts.
 | Stock-day events in the study | 15,795 |
 | Positive minus negative abnormal return, news day | +1.00 pp (95% CI 0.89 to 1.11) |
 | Same, after-close and non-trading-hour news only | +0.42 pp (0.25 to 0.60) |
-| Same, days 1 to 5 after | -0.07 pp (-0.27 to 0.10) |
+| Same, days 1 to 5 after | -0.07 pp (-0.26 to 0.10) |
 
 **Reading:** sentiment agrees with how prices move around the news, a larger gap already
 exists in the five days before it, and there is no detectable follow-through afterwards.
